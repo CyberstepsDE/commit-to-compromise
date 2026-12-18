@@ -61,10 +61,10 @@ Play the attacker: a real one wouldn't have your Azure login, so stick to `git`,
 
 ## Slides
 
-The workshop decks (presenter material, on Gamma):
+The workshop deck (presenter material, on Gamma):
+<https://gamma.app/docs/bud7eu2df1w2t7f>
 
-- Talk — <https://gamma.app/docs/0wf28q7d8hr0dxk>
-- Debrief — <https://gamma.app/docs/raefzhmvjy9bixz>
+The talk runs first; the debrief cards at the end are marked "show at 2:50".
 
 ## Rules of engagement
 
