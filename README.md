@@ -44,7 +44,7 @@ or two). When it finishes, **you are the attacker**.
 | **1 · Deploy** | Build your environment and plant the incident | `./scripts/setup.sh` |
 | **2 · Hack** | Follow the chain, capture four flags | `git`, `curl`, and your eyes — no `az` |
 | **3 · Gates** | Turn on gitleaks + Checkov in the pipeline | edit `.github/workflows/`, watch CI go red |
-| **4 · Fix** | Close every hole in code | set `hardened = true`, `terraform apply`, watch CI go green |
+| **4 · Fix** | Rotate the key, close every hole in code | rotate keys, set `hardened = true`, `terraform apply`; baseline the secret; CI goes green |
 | **5 · Prove it** | Re-run the attack | it must fail |
 
 ## Your mission (Phase 2)
@@ -59,6 +59,13 @@ Four flags, each `FLAG{...}`. Each one leads to the next:
 Play the attacker: a real one wouldn't have your Azure login, so stick to `git`,
 `curl`, and whatever you find. Stuck? Hints are in [`docs/GUIDE.md`](docs/GUIDE.md).
 
+## Slides
+
+The workshop decks (presenter material, on Gamma):
+
+- Talk — <https://gamma.app/docs/0wf28q7d8hr0dxk>
+- Debrief — <https://gamma.app/docs/raefzhmvjy9bixz>
+
 ## Rules of engagement
 
 - Only ever touch **your own** resource group.
@@ -70,9 +77,9 @@ Play the attacker: a real one wouldn't have your Azure login, so stick to `git`,
 ```
 infra/      Terraform: the storage account and its containers (the hardened toggle lives here)
 scripts/    setup.sh (deploy + seed) and seed.sh (plants the incident)
-docs/        GUIDE.md — hints for the hunt and the fix
-slides/     the workshop decks (open slides/index.html)
+docs/       GUIDE.md — hints for the hunt and the fix
 .github/    the CI pipeline and its security gates
+.gitleaks.toml / .gitleaksignore   secret-scanning config for the pipeline
 ```
 
 ## Tear down

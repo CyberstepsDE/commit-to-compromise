@@ -1,0 +1,13 @@
+# gitleaks config for the lab.
+# Extends the default ruleset and adds a rule for Azure Storage SAS tokens,
+# which the defaults do not catch.
+title = "commit-to-compromise"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "azure-storage-sas"
+description = "Azure Storage SAS token (signature in a blob URL)"
+regex = '''[?&]sig=[A-Za-z0-9%]{30,}'''
+keywords = ["sig="]

@@ -1,0 +1,11 @@
+# Baseline for gitleaks.
+#
+# A secret committed to git stays in history forever. Once you have ROTATED the
+# leaked credential (so the old one is worthless), record its finding here to
+# acknowledge it and let the pipeline pass again.
+#
+# Phase 4 (Fix): run gitleaks locally to get the fingerprint, then paste it below.
+#   gitleaks detect --config .gitleaks.toml -v
+# A fingerprint looks like:  <commit-sha>:ops/backup.env:azure-storage-sas:<line>
+#
+# (leave empty until you have rotated the credential)

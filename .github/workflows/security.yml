@@ -1,0 +1,50 @@
+name: security gates
+
+# =============================================================================
+#  The pipeline. It scans every push for two kinds of mistake:
+#    - secrets committed to git        (gitleaks)
+#    - insecure infrastructure code    (Checkov)
+#
+#  Phase 3 - Gates: flip ENABLE_GATES to "true" below, commit, and watch this
+#                   run go RED. The gates are doing their job.
+#  Phase 4 - Fix:   close every hole in the Terraform and rotate the secret.
+#                   The run goes GREEN.
+# =============================================================================
+
+env:
+  ENABLE_GATES: "false" # <-- Phase 3: change to "true"
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  secrets:
+    name: gitleaks · secrets in git history
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # scan the whole history, not just the last commit
+      - name: Scan for secrets
+        if: env.ENABLE_GATES == 'true'
+        run: |
+          VER=8.21.2
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${VER}/gitleaks_${VER}_linux_x64.tar.gz" | tar -xz gitleaks
+          ./gitleaks detect --source . --config .gitleaks.toml --redact -v
+
+  iac:
+    name: checkov · insecure infrastructure
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scan the Terraform
+        if: env.ENABLE_GATES == 'true'
+        run: |
+          pip install --quiet checkov
+          checkov -d infra --compact \
+            --check CKV_AZURE_190,CKV_AZURE_34,CKV2_AZURE_40,CKV2_AZURE_47,CKV2_AZURE_41
