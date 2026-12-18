@@ -1,0 +1,23 @@
+# =============================================================================
+#  Your lab settings.   cp terraform.tfvars.example terraform.tfvars
+#  then edit the prefix below.
+#
+#  The workshop runs in phases. Each one is a small change here (or in the
+#  pipeline) plus a command:
+#
+#   Phase 1 · Deploy ... ../scripts/setup.sh        builds your storage + plants the incident
+#   Phase 2 · Hack ..... (no change here)           find the four flags: git, curl, your eyes
+#   Phase 3 · Gates .... (edit .github/workflows)   turn on gitleaks + Checkov, watch CI go red
+#   Phase 4 · Fix ...... hardened = true + apply     close every hole in code, watch CI go green
+#   Phase 5 · Prove .... (no change here)           re-run the attack. It must fail.
+# =============================================================================
+
+# Your name: 2-11 lowercase letters/digits, unique in the class.
+prefix = "yourname"
+
+
+# ── Phase 4 · Fix ────────────────────────────────────────────────────────────
+# Leave this false until the Fix phase. Then set it to true and run:
+#   terraform -chdir=infra apply
+# It forbids public containers and turns off storage keys / SAS entirely.
+hardened = false
