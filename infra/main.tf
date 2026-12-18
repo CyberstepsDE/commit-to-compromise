@@ -31,26 +31,14 @@ locals {
   }
 }
 
-# Your resource group. Normally created for you before the workshop; set
-# create_resource_group = true to have Terraform create it instead.
-data "azurerm_resource_group" "main" {
-  count = var.create_resource_group ? 0 : 1
-  name  = "${var.prefix}-sec-rg"
-}
-
+# Your resource group, created by Terraform.
 resource "azurerm_resource_group" "main" {
-  count    = var.create_resource_group ? 1 : 0
   name     = "${var.prefix}-sec-rg"
   location = var.location
   tags     = local.tags
   lifecycle {
     ignore_changes = [tags["created-on"]] # stamped by an Azure Policy
   }
-}
-
-locals {
-  rg_name     = var.create_resource_group ? azurerm_resource_group.main[0].name : data.azurerm_resource_group.main[0].name
-  rg_location = var.create_resource_group ? azurerm_resource_group.main[0].location : data.azurerm_resource_group.main[0].location
 }
 
 resource "random_string" "suffix" {
@@ -61,8 +49,8 @@ resource "random_string" "suffix" {
 
 resource "azurerm_storage_account" "main" {
   name                     = "acme${var.prefix}${random_string.suffix.result}"
-  resource_group_name      = local.rg_name
-  location                 = local.rg_location
+  resource_group_name      = azurerm_resource_group.main.name
+  location                 = azurerm_resource_group.main.location
   account_tier             = "Standard"
   account_replication_type = "LRS"
 

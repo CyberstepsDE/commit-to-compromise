@@ -8,17 +8,10 @@ variable "prefix" {
   }
 }
 
-# Your resource group (<prefix>-sec-rg) is normally created by the instructor.
-# Running on your own subscription? Set this to true and Terraform creates it.
-variable "create_resource_group" {
-  type        = bool
-  description = "true = Terraform creates <prefix>-sec-rg. false = use the existing one."
-  default     = false
-}
-
+# Azure region for your resource group (<prefix>-sec-rg), which Terraform creates.
 variable "location" {
   type        = string
-  description = "Azure region for the resource group, when create_resource_group = true."
+  description = "Azure region for the resource group."
   default     = "westeurope"
 }
 

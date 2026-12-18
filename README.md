@@ -14,10 +14,8 @@ pipeline, correct every mistake in code, and prove the attack no longer works.
 
 ## What you need
 
-- An **Azure** login with access to a resource group named `<yourprefix>-sec-rg`
-  (your instructor creates it and gives you access). On your own
-  subscription, set `create_resource_group = true` in `terraform.tfvars` and
-  Terraform creates it for you.
+- An **Azure** login on a subscription where you can create resources.
+  Terraform creates the resource group (`<yourprefix>-sec-rg`) for you.
 - **Terraform** ≥ 1.5, the **Azure CLI** (`az`), **git** and **openssl**.
   All of these are preinstalled in Azure Cloud Shell if you'd rather not set up
   a laptop.
@@ -75,7 +73,7 @@ The talk runs first; the debrief cards at the end are marked "show at 2:50".
 ## Rules of engagement
 
 - Only ever touch **your own** resource group.
-- If you can see something that isn't yours, **stop and tell the instructor**.
+- If you can see something that isn't yours, **stop** — don't touch it.
 - Everything is destroyed afterwards — explore freely inside the lines.
 
 ## Repo layout

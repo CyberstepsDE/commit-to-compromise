@@ -16,10 +16,8 @@
 prefix = "yourname"
 
 # ── Resource group ───────────────────────────────────────────────────────────
-# Your instructor normally creates <prefix>-sec-rg for you. If it doesn't exist
-# (e.g. you're on your own subscription), let Terraform create it:
-create_resource_group = false
-# location            = "westeurope"
+# Terraform creates <prefix>-sec-rg for you. Change the region if you like.
+# location = "westeurope"
 
 
 # ── Phase 4 · Fix ────────────────────────────────────────────────────────────

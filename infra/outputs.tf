@@ -1,5 +1,5 @@
 output "resource_group" {
-  value = local.rg_name
+  value = azurerm_resource_group.main.name
 }
 
 output "storage_account_name" {
