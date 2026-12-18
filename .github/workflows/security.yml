@@ -12,7 +12,7 @@ name: security gates
 # =============================================================================
 
 env:
-  ENABLE_GATES: "false" # <-- Phase 3: change to "true"
+  ENABLE_GATES: "true" # <-- Phase 3: change to "true"
 
 on:
   push:
