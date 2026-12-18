@@ -63,6 +63,14 @@ resource "azurerm_storage_account" "main" {
   allow_nested_items_to_be_public = var.hardened ? false : true
   shared_access_key_enabled       = var.hardened ? false : true
 
+  # Phase 4 (Fix): require SAS tokens to carry an expiration policy. With
+  # shared_access_key_enabled = false the account issues no SAS at all, but the
+  # policy must be declared for the account to be compliant.
+  sas_policy {
+    expiration_period = "00.01:00:00" # DD.HH:MM:SS — 1 hour
+    expiration_action = "Log"
+  }
+
   tags = local.tags
   lifecycle {
     ignore_changes = [tags["created-on"]] # stamped by an Azure Policy

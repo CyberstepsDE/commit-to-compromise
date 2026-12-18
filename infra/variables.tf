@@ -24,5 +24,7 @@ variable "location" {
 variable "hardened" {
   type        = bool
   description = "false = Acme's original insecure config. true = the hardened config (Phase 4)."
-  default     = false
+  # Phase 4: secure by default. Checkov renders ternaries with this default, so
+  # the IaC gate only passes once the hardened branch is the default.
+  default = true
 }

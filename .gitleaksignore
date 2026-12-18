@@ -9,3 +9,5 @@
 # A fingerprint looks like:  <commit-sha>:ops/backup.env:azure-storage-sas:<line>
 #
 # (leave empty until you have rotated the credential)
+
+d4dcbbd7bf9644952e828365ad459c26d286e306:ops/backup.env:azure-storage-sas:4
