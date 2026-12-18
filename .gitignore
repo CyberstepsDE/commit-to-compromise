@@ -13,3 +13,4 @@ crash.log
 
 # attack artifacts you download during the lab — do not commit
 stolen.tfstate
+instruct.md
