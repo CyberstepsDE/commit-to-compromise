@@ -15,7 +15,9 @@ pipeline, correct every mistake in code, and prove the attack no longer works.
 ## What you need
 
 - An **Azure** login with access to a resource group named `<yourprefix>-sec-rg`
-  (your instructor creates it and gives you access).
+  (your instructor creates it and gives you access). On your own
+  subscription, set `create_resource_group = true` in `terraform.tfvars` and
+  Terraform creates it for you.
 - **Terraform** ≥ 1.5, the **Azure CLI** (`az`), **git** and **openssl**.
   All of these are preinstalled in Azure Cloud Shell if you'd rather not set up
   a laptop.
@@ -33,6 +35,10 @@ cp infra/terraform.tfvars.example infra/terraform.tfvars
 # edit infra/terraform.tfvars and set your prefix (2-11 lowercase letters/digits)
 ./scripts/setup.sh
 ```
+
+On Windows (cmd or PowerShell), run `scripts\setup.cmd` instead. It needs
+[Git for Windows](https://git-scm.com/download/win), whose Git Bash runs the
+seeding step.
 
 `setup.sh` builds your storage account and plants the incident (about a minute
 or two). When it finishes, **you are the attacker**.

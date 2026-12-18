@@ -8,6 +8,20 @@ variable "prefix" {
   }
 }
 
+# Your resource group (<prefix>-sec-rg) is normally created by the instructor.
+# Running on your own subscription? Set this to true and Terraform creates it.
+variable "create_resource_group" {
+  type        = bool
+  description = "true = Terraform creates <prefix>-sec-rg. false = use the existing one."
+  default     = false
+}
+
+variable "location" {
+  type        = string
+  description = "Azure region for the resource group, when create_resource_group = true."
+  default     = "westeurope"
+}
+
 # ── Phase 4 · Fix ───────────────────────────────────────────────────────────
 # Everything ships insecure (hardened = false). In the Fix phase you flip this
 # to true and re-apply. It closes the whole chain in one move:

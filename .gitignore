@@ -10,3 +10,6 @@ crash.log
 # Editors / OS
 .DS_Store
 .vscode/
+
+# attack artifacts you download during the lab — do not commit
+stolen.tfstate

@@ -15,6 +15,12 @@
 # Your name: 2-11 lowercase letters/digits, unique in the class.
 prefix = "yourname"
 
+# ── Resource group ───────────────────────────────────────────────────────────
+# Your instructor normally creates <prefix>-sec-rg for you. If it doesn't exist
+# (e.g. you're on your own subscription), let Terraform create it:
+create_resource_group = false
+# location            = "westeurope"
+
 
 # ── Phase 4 · Fix ────────────────────────────────────────────────────────────
 # Leave this false until the Fix phase. Then set it to true and run:

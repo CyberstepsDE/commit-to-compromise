@@ -1,5 +1,5 @@
 output "resource_group" {
-  value = data.azurerm_resource_group.main.name
+  value = local.rg_name
 }
 
 output "storage_account_name" {
